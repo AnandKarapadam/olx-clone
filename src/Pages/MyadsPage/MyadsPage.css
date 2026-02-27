@@ -1,0 +1,180 @@
+.page {
+  min-height: 100vh;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ads-label {
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: #050505;
+  text-transform: uppercase;
+}
+
+
+.empty-state {
+  margin: 40px auto 0;
+  max-width: 320px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.empty-state__image {
+  max-width: 100%;
+  height: auto;
+}
+
+
+.empty-state__title {
+  margin: 24px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+
+.empty-state__subtitle {
+  margin: 0 0 24px;
+  font-size: 17px;
+  color: #6b7280;
+}
+
+
+.empty-state__button {
+  padding: 8px 24px;
+  border-radius: 4px;
+  border: 2px solid #0b76ff;
+  background-color: #ffffff;
+  color: #0b76ff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+
+.empty-state__button:hover,
+.empty-state__button:focus-visible {
+  background-color: #e6f0ff;
+}
+
+.ads-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+  justify-content: center;
+  max-width: 1200px;      
+  margin: 0 auto;        
+}
+
+.ad-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 250px;          
+}
+
+.ad-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.ad-card-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.ad-card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+.ad-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ad-card-description {
+  font-size: 14px;
+  color: #666;
+  height: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-card-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0078fa;
+}
+.con-btn{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2px;
+}
+.ad-card-button {
+  margin-top: auto;
+  padding: 5px 12px;
+  border: none;
+  background-color:#ccc;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ad-card-button-del{
+    margin-top: auto;
+    padding:5px 12px;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    background: rgb(218, 55, 55);
+}
+.ad-card-button:hover {
+  background-color: #005ecb;
+}
+
+@media (max-width: 1024px) {
+  .ad-card-image {
+    height: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ad-card-image {
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ad-card-image {
+    height: 100px;
+  }
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .empty-state {
+    margin-top: 60px;
+  }
+}

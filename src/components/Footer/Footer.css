@@ -1,0 +1,49 @@
+.footer-container{
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+.main-footer {
+    background: #f6f6f6;
+}
+
+.footer-heading {
+    font-weight: 600;
+    color: #000;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-col p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 2px;
+    cursor: pointer;
+}
+.footer-col p:hover {
+    color: #000;
+}
+
+.social-icons {
+    display: flex;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.social-icons img {
+    width: 24px;
+    height: 24px;
+}
+
+.follow-btn img {
+    width: 146px;
+    height: 42px;
+    display: block;
+}
+
+.follow-btn {
+    padding: 0 !important;
+    border: none;
+    background: transparent;
+    text-align: left;
+}

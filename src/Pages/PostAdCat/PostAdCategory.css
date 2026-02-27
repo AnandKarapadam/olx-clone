@@ -1,0 +1,90 @@
+.navbar-container{
+    height: 80px;
+    background: #f7f8f9;
+    display: flex;
+    align-items: center;
+    padding: 0px 30px;
+    z-index: 10;
+    width: 100%;
+}
+.arrow-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+.navbar-arrow{
+    font-size: 20px;
+    cursor: pointer;
+}
+.post-ad-head{
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.category {
+  margin-top: 20px;
+}
+
+.category-card {
+  border: 1px solid #ddd;
+  margin-bottom: 50px;
+}
+
+.category-title {
+  padding: 15px;
+  font-weight: 600;
+}
+
+.category-row {
+  border-top: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fff;
+  color: gray;
+  font-size: 20px;
+}
+.category-row i{
+    font-size: 23px;
+}
+.category-row:hover {
+  background: #f7f7f7;
+  color: black;
+}
+
+.active-row {
+  background: #e6e6e6;
+}
+
+.category-right {
+  background: #f2f2f2;
+  border-left: 1px solid #ddd;
+}
+
+.subcategory-box {
+  padding: 20px;
+  font-weight: 600;
+}
+.category-right {
+  background: #f2f2f2;
+  border-left: 1px solid #ddd;
+}
+
+
+@media (max-width: 767px) {
+  .category-right {
+    border-left: none;
+    background: #fff;
+    padding-bottom: 20px;
+  }
+
+  .mobile-sub-wrapper {
+    border-top: 1px solid #ddd;
+  }
+}

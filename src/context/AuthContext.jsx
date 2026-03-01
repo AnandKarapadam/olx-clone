@@ -36,14 +36,19 @@ export function AuthProvider({ children }) {
 
     return unsubscribe;
   }, []);
-
+  let [count,setCount] = useState(0);
+  const onUserClick  = ()=>{
+    setCount(prev=>prev+1);
+  }
   return (
     <AuthContext.Provider
       value={{
         user,
         googleLogin,
         logOut,
-        loading
+        loading,
+        onUserClick,
+        count
       }}
     >
       {children}

@@ -38,19 +38,25 @@
     }
 
     .products-container {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
+        width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
     }
 
+    /* CARD – same visual design, but responsive width */
     .product-card {
         position: relative;
-        width: 340px;
+        width: 100%;
+        max-width: 340px;
+        /* keep your design size, but don't overflow */
         height: 310px;
         border: 1px solid grey;
         border-radius: 8px;
         padding: 10px;
         cursor: pointer;
+        background-color: #fff;
+        box-sizing: border-box;
+        margin-bottom: 10px;
     }
 
     .wishlist-icon {
@@ -74,10 +80,10 @@
         background: #f8f9fa;
     }
 
-
     .product-img {
         width: 100%;
         height: 153px;
+        object-fit: cover;
     }
 
     .product-text {
@@ -115,15 +121,17 @@
     @media (max-width:800px) {
         .category-card-grid {
             grid-template-columns: repeat(5, 1fr);
-        }.products-container {
-        
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
+        }
     }
 
     @media (max-width:600px) {
         .category-card-grid {
             grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .product-card {
+            height: auto;
         }
     }

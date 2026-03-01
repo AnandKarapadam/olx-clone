@@ -2,6 +2,7 @@
 .cb-category-bar{
   margin-top: 80px;
   position: relative;
+  width: 100%;
 }
 .cb-all-cat-btn {
   background-color: #0078fa;

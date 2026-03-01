@@ -1,5 +1,7 @@
-import React,{useState} from "react";
-
+import React,{useState,useEffect} from "react";
+import { collection,getDocs } from "firebase/firestore";
+import { db } from "../../firebase";
+import { useAuth } from "../../context/authContext";
 import "./Home.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/FooterTemp";
@@ -45,7 +47,8 @@ import { useSearchParams } from "react-router-dom";
 
 
 function Home() {
-    
+  const { user } = useAuth();
+  const [firebaseProducts, setFirebaseProducts] = useState([]);
   const categories = [
     { name: "Cars", img: cars },
     { name: "Bikes", img: bikes },
@@ -61,6 +64,25 @@ function Home() {
     { name: "Services", img: services },
   ];
 
+  useEffect(() => {
+  const fetchAds = async () => {
+    const snapshot = await getDocs(collection(db, "posts"));
+
+    const ads = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+   
+    const filteredAds = user
+      ? ads.filter((ad) => ad.userId !== user.uid)
+      : ads;
+
+    setFirebaseProducts(filteredAds);
+  };
+
+  fetchAds();
+}, [user]);
   const [searchParams] = useSearchParams();
   const categoryParams = searchParams.get("category")||'All'
   
@@ -284,7 +306,7 @@ function Home() {
   ];
 
   const [allProductsList] = useState(allProducts);
-  const mergedProducts = [...allProductsList];
+  const mergedProducts = [...allProductsList,...firebaseProducts];
     const filteredProducts = !categoryParams||categoryParams==='All'?mergedProducts:mergedProducts.filter((product)=>product.category==categoryParams)
   
     

@@ -2,7 +2,9 @@
     position: relative;
     bottom: 0;
     width: 100%;
+    overflow-x: hidden; /* keep all content inside footer on small screens */
 }
+
 .main-footer {
     background: #f6f6f6;
 }
@@ -20,13 +22,27 @@
     margin-bottom: 2px;
     cursor: pointer;
 }
+
 .footer-col p:hover {
     color: #000;
 }
 
+/* SOCIAL ICONS: allow wrapping so they don't overflow */
+.footer-social-col {
+    margin-top: 15px;
+}
+
+@media (min-width: 768px) {
+    .footer-social-col {
+        margin-top: 0;
+    }
+}
+
 .social-icons {
     display: flex;
+    flex-wrap: wrap;  /* important: let icons wrap inside the column */
     gap: 5px;
+    max-width: 100%;
     cursor: pointer;
 }
 

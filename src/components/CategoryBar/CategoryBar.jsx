@@ -47,7 +47,7 @@ function CategoryBar() {
 
           <div className="d-flex flex-wrap gap-2 align-items-center flex-grow-1">
             {categories.map((cat) => (
-              <button
+              <button key={cat}
                 onClick={() => handleCategoryClick(cat)}
                 className={`cb-cat-link ${selectedCategory === cat ? "cb-cat-selected" : ""}`}
               >

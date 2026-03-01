@@ -75,7 +75,7 @@
                 <button className="empty-state__button" onClick={()=>navigate('/post-ad')}>start selling</button>
             </main>
             ) : (
-            <main className="ads-list-grid mt-3">
+            <main className="ads-list-grid mt-5">
                 {userAds.map((ad) => (
                 <div key={ad.id} className="ad-card">
                     {ad.images && ad.images[0] && (

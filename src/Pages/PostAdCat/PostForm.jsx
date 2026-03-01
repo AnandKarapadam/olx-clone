@@ -102,12 +102,13 @@ function PostForm({ category, onChangeCategory }) {
         description: desc,
         price,
         state,
+        location: state,
         images: imageUrls,
         createdAt: serverTimestamp(),
       });
       console.log("Saved successfully!");
       alert("Post created successfully!");
-      navigate('/myads');      
+      navigate("/myads");
     } catch (error) {
       console.error("Error adding document: ", error);
       console.error("ERROR CODE:", error.code);
@@ -116,9 +117,9 @@ function PostForm({ category, onChangeCategory }) {
     }
   };
   console.log("Form valid:", isFormValid);
+  console.log(user);
   return (
     <form onSubmit={handleSubmit} className="p-4 col-12 col-lg-6 ">
-      
       <h5 className="fw-bold mb-lg-4">SELECTED CATEGORY</h5>
       <div className="d-flex gap-3 justify-content-between justify-content-md-start mb-3">
         <span>
@@ -131,10 +132,8 @@ function PostForm({ category, onChangeCategory }) {
 
       <hr />
 
-      
       <h5 className="fw-bold mb-lg-4">INCLUDE SOME DETAILS</h5>
 
-      
       <label>Brand *</label>
       <select className="form-select mb-3 p-md-3">
         <option value=""></option>
@@ -145,7 +144,6 @@ function PostForm({ category, onChangeCategory }) {
         <option>Hyundai</option>
       </select>
 
-      
       <label>Year *</label>
       <input
         type="text"
@@ -156,7 +154,6 @@ function PostForm({ category, onChangeCategory }) {
       />
       <div className="invalid-feedback">{errors.year}</div>
 
-      
       <label className="mt-3 mt-md-4">Fuel *</label>
       <div className="btn-group-custom">
         {["CNG & Hybrids", "Diesel", "Electric", "LPG", "Petrol"].map(
@@ -173,7 +170,6 @@ function PostForm({ category, onChangeCategory }) {
         )}
       </div>
 
-
       <label className="mt-3 mt-md-4">Transmission *</label>
       <div className="btn-group-custom">
         {["Automatic", "Manual"].map((item) => (
@@ -188,7 +184,6 @@ function PostForm({ category, onChangeCategory }) {
         ))}
       </div>
 
-
       <label className="mt-3 mt-md-4">KM Driven *</label>
       <input
         type="text"
@@ -200,7 +195,6 @@ function PostForm({ category, onChangeCategory }) {
       />
       <small className="text-end d-block">{km.length}/6</small>
       <div className="invalid-feedback">{errors.km}</div>
-
 
       <label className="mt-3 mt-md-4">No. of Owners *</label>
       <div className="btn-group-custom">
@@ -216,7 +210,6 @@ function PostForm({ category, onChangeCategory }) {
         ))}
       </div>
 
-
       <label className="mt-3">Ad title *</label>
       <input
         type="text"
@@ -228,7 +221,6 @@ function PostForm({ category, onChangeCategory }) {
       />
       <small className="text-danger">{errors.title}</small>
       <small className="text-end d-block">{title.length} / 70</small>
-
 
       <label className="mt-3">Description *</label>
       <textarea
@@ -242,7 +234,6 @@ function PostForm({ category, onChangeCategory }) {
       <small className="text-end d-block">{desc.length} / 4096</small>
 
       <hr />
-
 
       <h5>SET A PRICE</h5>
       <label>Price *</label>
@@ -258,7 +249,6 @@ function PostForm({ category, onChangeCategory }) {
 
       <hr />
 
- 
       <h5>UPLOAD UPTO 20 PHOTOS</h5>
       <div className="photo-grid">
         {images.map((img, index) => (
@@ -304,7 +294,6 @@ function PostForm({ category, onChangeCategory }) {
 
       <hr />
 
-
       <h5>CONFIRM YOUR LOCATION</h5>
       <label>State *</label>
       <select
@@ -321,20 +310,19 @@ function PostForm({ category, onChangeCategory }) {
 
       <hr />
 
-
       <h5>REVIEW YOUR DETAILS</h5>
 
       <div className="d-flex align-items-center gap-3">
         <div className="profile-wrapper">
-          <img
-            src={
-              user?.photoURL
-                ? user.photoURL
-                : "https://www.w3schools.com/howto/img_avatar.png"
-            }
-            alt="profile"
-            className="profile-img"
-          />
+          {user? (
+            <img src={user.photoURL||"https://www.w3schools.com/howto/img_avatar.png"} alt="profile" className="profile-img" />
+          ) : (
+            <img
+              src="https://www.w3schools.com/howto/img_avatar.png"
+              alt="default"
+              className="profile-img"
+            />
+          )}
           <div className="camera-overlay">
             <i className="bi bi-camera-fill"></i>
           </div>

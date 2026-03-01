@@ -45,6 +45,7 @@ function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
   const handleFocus = () => {
     setIsFocus(true);
     inputRef.current?.select();
@@ -70,7 +71,7 @@ function Navbar() {
     if (!user) {
       setShowLogin(true);
     } else {
-      navigate('/post-ad')
+      navigate("/post-ad");
     }
   };
 
@@ -79,9 +80,11 @@ function Navbar() {
   };
 
   if (loading) return null;
+
   const handleProfileDropdown = () => {
     setShowProfileDropdown(!showProfileDropdown);
   };
+
   return (
     <>
       <nav className="navbar navbar-expand">
@@ -89,10 +92,8 @@ function Navbar() {
           <a className="navbar-brand" href="#">
             <img className="nav-logo" src={olxLogo} alt="" />
           </a>
-
           <div className="collapse navbar-collapse">
             <ul className="navbar-nav">
-              
               <li className="nav-item">
                 <div
                   className={`location-container ${isFocused ? "focused" : ""}`}
@@ -173,7 +174,6 @@ function Navbar() {
                 </div>
               </li>
 
-              
               <li className="nav-item search-li">
                 <div className="search-container">
                   <input
@@ -223,15 +223,27 @@ function Navbar() {
                               <br />
                             </li>
                             <hr />
-                            <li className="my-adslink" onClick={(e) => e.stopPropagation()}>
-                              <Link className="text-decoration-none text-dark d-flex gap-3" to="/myads">
-                              <i className="bi bi-card-list"></i> My Ads
+                            <li
+                              className="my-adslink"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <Link
+                                className="text-decoration-none text-dark d-flex gap-3"
+                                to="/myads"
+                              >
+                                <i className="bi bi-card-list"></i> My Ads
                               </Link>
-                              
                             </li>
-                            <li><i className="bi bi-journal-text"></i>Buy Business Packages</li>
-                            <li><i className="bi bi-gear"></i>Settings</li>
-                            <li><i className="bi bi-question-circle"></i>Help</li>
+                            <li>
+                              <i className="bi bi-journal-text"></i>Buy
+                              Business Packages
+                            </li>
+                            <li>
+                              <i className="bi bi-gear"></i>Settings
+                            </li>
+                            <li>
+                              <i className="bi bi-question-circle"></i>Help
+                            </li>
                             <li className="logout" onClick={logout}>
                               <i className="bi bi-box-arrow-left"></i>Logout
                             </li>

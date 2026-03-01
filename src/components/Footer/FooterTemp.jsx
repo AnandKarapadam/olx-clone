@@ -1,6 +1,6 @@
 import React from "react";
 import "./Footer.css";
-import './SecondFooter.css'
+import "./SecondFooter.css";
 import faceBookImg from "../../assets/facebook.svg";
 import instaImg from "../../assets/instagram24px.svg";
 import youtube from "../../assets/youtube.svg";
@@ -22,7 +22,7 @@ function Footer() {
       <div className="main-footer py-4">
         <div className="container">
           <div className="row justify-content-between">
-            <div className="col-md-2 footer-col">
+            <div className="col-6 col-md-2 footer-col">
               <h6 className="footer-heading">POPULAR LOCATIONS</h6>
               <p>Kolkata</p>
               <p>Mumbai</p>
@@ -30,7 +30,7 @@ function Footer() {
               <p>Pune</p>
             </div>
 
-            <div className="col-md-2 footer-col">
+            <div className="col-6 col-md-2 footer-col">
               <h6 className="footer-heading">TRENDING LOCATIONS</h6>
               <p>Bhubaneshwar</p>
               <p>Hyderabad</p>
@@ -38,14 +38,14 @@ function Footer() {
               <p>Nashik</p>
             </div>
 
-            <div className="col-md-2 footer-col">
+            <div className="col-6 col-md-2 footer-col">
               <h6 className="footer-heading">ABOUT US</h6>
               <p>About OLX India</p>
               <p>Tech@OLX</p>
               <p>Careers</p>
             </div>
 
-            <div className="col-md-3 footer-col">
+            <div className="col-6 col-md-3 footer-col">
               <h6 className="footer-heading">OLX</h6>
               <p>Blog</p>
               <p>Help</p>
@@ -54,46 +54,50 @@ function Footer() {
               <p>Vulnerability Disclosure Program</p>
             </div>
 
-            <div className="col-md-2 footer-col">
+            {/* Social column given more width + responsive stacking */}
+            <div className="col-12 col-md-3 footer-col footer-social-col">
               <h6 className="footer-heading">FOLLOW US</h6>
 
               <div className="social-icons mb-2">
-                <img src={faceBookImg} alt="" />
-                <img src={instaImg} alt="" />
-                <img src={youtube} alt="" />
-                <img src={xImg} alt="" />
-                <img src={whatsappImg} alt="" />
-                <img src={linkedinImg} alt="" />
+                <img src={faceBookImg} alt="facebook" />
+                <img src={instaImg} alt="instagram" />
+                <img src={youtube} alt="youtube" />
+                <img src={xImg} alt="x" />
+                <img src={whatsappImg} alt="whatsapp" />
+                <img src={linkedinImg} alt="linkedin" />
               </div>
 
               <button className="btn follow-btn btn-sm w-100 mb-1">
-                <img src={playStore} alt="" />
+                <img src={playStore} alt="Play Store" />
               </button>
               <button className="btn follow-btn btn-sm w-100">
-                <img src={appStore} alt="" />
+                <img src={appStore} alt="App Store" />
               </button>
             </div>
           </div>
         </div>
       </div>
+
       <div className="ad-footer">
         <div className="container">
-          
           <div className="ad-top d-flex align-items-center">
-            <img src={cartradeTechImg} alt="main-logo" className="main-ad-img" />
+            <img
+              src={cartradeTechImg}
+              alt="main-logo"
+              className="main-ad-img"
+            />
 
             <div className="divider"></div>
 
             <div className="ad-images d-flex">
-              <img src={olxSvgImg} alt="" />
-              <img src={carWaleImg} alt="" />
-              <img src={bikeWaleImg} alt="" />
-              <img src={carTradeImg} alt="" />
-              <img src={mobilityImg} alt="" />
+              <img src={olxSvgImg} alt="OLX" />
+              <img src={carWaleImg} alt="CarWale" />
+              <img src={bikeWaleImg} alt="BikeWale" />
+              <img src={carTradeImg} alt="CarTrade" />
+              <img src={mobilityImg} alt="Mobility" />
             </div>
           </div>
 
-          
           <div className="ad-bottom d-flex justify-content-between">
             <span>Help - Sitemap</span>
             <span>All rights reserved © 2006-2026 OLX</span>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { db } from "../../firebase";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { doc,getDoc} from "firebase/firestore";
 import "./ProductDetails.css";
 import car1 from "../../assets/products/car1.avif";
 import car2 from "../../assets/products/car2.avif";
@@ -24,31 +24,10 @@ import tv1 from "../../assets/products/tv1.webp";
 import villa1 from "../../assets/products/villa1.jpg";
 import camera1 from "../../assets/products/camera1.jpg";
 import office1 from "../../assets/products/office1.avif";
-import { useAuth } from "../../context/authContext";
 import Navbar from "../../components/Navbar/Navbar";
 import CategoryBar from "../../components/CategoryBar/CategoryBar";
 
-function ProductDetails() {
-  const { id } = useParams();
-  let { user } = useAuth();
-  const [myPosts, setMyPosts] = useState([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  function formatDate(date) {
-    if (!date) return "";
-
-    const now = new Date();
-    const d = new Date(date);
-
-    const diffTime = now - d;
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0 && d.getDate() === now.getDate()) return "Today";
-    if (diffDays === 1 || (diffDays === 0 && d.getDate() === now.getDate() - 1))
-      return "Yesterday";
-
-    return d.toLocaleDateString("en-US", { month: "short", day: "2-digit" });
-  }
-  const allProducts = [
+ const allProducts = [
     {
       id: 1,
       title: "Hyundai i20 Sportz 2022",
@@ -265,46 +244,68 @@ function ProductDetails() {
       km: 22000,
     },
   ];
+  
+function ProductDetails() {
+  const { id } = useParams();
+  const [product, setProduct] = useState(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  function formatDate(date) {
+    if (!date) return "";
+
+    const now = new Date();
+    const d = new Date(date);
+
+    const diffTime = now - d;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 0 && d.getDate() === now.getDate()) return "Today";
+    if (diffDays === 1 || (diffDays === 0 && d.getDate() === now.getDate() - 1))
+      return "Yesterday";
+
+    return d.toLocaleDateString("en-US", { month: "short", day: "2-digit" });
+  }
+ 
 
   useEffect(() => {
-    if (!user) {
-      return;
-    }
-    const fetchMyAds = async () => {
-      try {
-        const q = query(
-          collection(db, "posts"),
-          where("userId", "==", user.uid),
-        );
-        const querySnapshot = await getDocs(q);
+  const fetchProduct = async () => {
+    if (!id) return;
 
-        const userPosts = querySnapshot.docs.map((doc) => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            createdAt: data.createdAt?.toDate?.().toISOString() || "",
-          };
+    try {
+      
+      const docRef = doc(db, "posts", id);
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+
+        setProduct({
+          id: docSnap.id,
+          ...data,
+          createdAt: data.createdAt?.toDate?.().toISOString() || "",
         });
 
-        setMyPosts(userPosts);
-      } catch (error) {
-        console.error("Error fetching user posts:", error);
+        return;
       }
-    };
 
-    fetchMyAds();
-  }, [user]);
-  let product = null;
+      
+      const numericId = Number(id);
+      const staticProduct = allProducts.find(
+        (p) => p.id === numericId
+      );
+
+      setProduct(staticProduct || null);
+    } catch (error) {
+      console.error("Error fetching product:", error);
+    }
+  };
+
+  fetchProduct();
+}, [id]);
+
 
   if (!id) return <p>Invalid product</p>;
 
-  product = myPosts.find((p) => p.id === id);
-
-  if (!product) {
-    const numericId = Number(id);
-    product = allProducts.find((p) => p.id === numericId);
-  }
+  
 
   const nextImage = () => {
     if (!product?.images) return;

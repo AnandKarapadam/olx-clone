@@ -1,16 +1,17 @@
-
 .cb-category-bar{
   margin-top: 80px;
   position: relative;
   width: 100%;
 }
+
 .cb-all-cat-btn {
   background-color: #0078fa;
   color: #fff;
   border-radius: 50px;
-  padding: 10px 18px;
+  padding: 10px 15px;
   font-weight: 700;
   border: none;
+  white-space: nowrap;
 }
 
 .cb-all-cat-btn:hover {
@@ -28,17 +29,49 @@
   font-weight: 400;
   background: white;
 }
+
 .cb-cat-selected {
   background-color: #ffffff;
   color:#0078fa;
   border-color: #0078fa;
   font-weight: bold;
 }
+
 .cb-cat-link:hover {
   color: #0078fa;
   text-decoration: none;
 }
 
+.cb-category-scroll {
+  width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .cb-category-bar {
+    margin-top: 60px;
+  }
+
+  .cb-all-cat-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .cb-cat-link {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .cb-category-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+  }
+
+  .cb-category-scroll .cb-cat-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
 
 .cb-mega-modal {
   position: fixed;
@@ -93,4 +126,37 @@
 .cb-mega-item:hover {
   background-color: #f2f2f2;
   color: #0078fa;
+}
+
+
+@media (max-width: 767.98px) {
+  .cb-mega-modal {
+    top: 100px;
+    height: calc(100vh - 60px);
+  }
+
+  .cb-mega-content-modal {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 120px);
+    border-radius: 0;
+    padding: 20px;
+  }
+
+  .cb-mega-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .cb-mega-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .cb-mega-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
